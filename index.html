@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>張宸瑜學習歷程</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Noto Sans TC 字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- 載入 Lucide 圖示庫 -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            primary: '#1a73e8',
+            'primary-dark': '#0f4c81',
+            surface: '#f8fafc',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 平滑捲動與基礎樣式 */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: #f8f9fa;
+      color: #202124;
+    }
+    /* 分頁切換淡入動畫 */
+    .page-section {
+      display: none;
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+    .page-section.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    /* 導覽列啟用底線指示 */
+    .nav-link.active {
+      color: #1a73e8;
+      font-weight: 600;
+      border-bottom: 3px solid #1a73e8;
+    }
+    /* Hero 科技感背景網格紋理 */
+    .hero-pattern {
+      background-color: #0f4c81;
+      background-image:
+        radial-gradient(at 15% 25%, rgba(26, 115, 232, 0.75) 0px, transparent 55%),
+        radial-gradient(at 85% 75%, rgba(14, 165, 233, 0.45) 0px, transparent 50%),
+        linear-gradient(135deg, #0b2545 0%, #0f4c81 55%, #1a73e8 100%);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 頂部導覽列 (Sticky Header) -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- 左側網站標題 -->
+        <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-[#0f4c81] to-[#1a73e8] flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
+            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+          </div>
+          <span class="text-lg sm:text-xl font-bold text-gray-800 tracking-wide group-hover:text-[#1a73e8] transition-colors">
+            張宸瑜學習歷程
+          </span>
+        </button>
+
+        <!-- 右側桌面版導覽連結 -->
+        <nav class="hidden md:flex items-center h-full space-x-1">
+          <button data-tab="home" onclick="switchTab('home')" class="nav-link active h-full px-4 text-sm font-medium text-gray-600 hover:text-[#1a73e8] hover:bg-blue-50/50 transition-colors border-b-3 border-transparent">
+            首頁
+          </button>
+          <button data-tab="courses" onclick="switchTab('courses')" class="nav-link h-full px-4 text-sm font-medium text-gray-600 hover:text-[#1a73e8] hover:bg-blue-50/50 transition-colors border-b-3 border-transparent">
+            課程學習成果
+          </button>
+          <button data-tab="activities" onclick="switchTab('activities')" class="nav-link h-full px-4 text-sm font-medium text-gray-600 hover:text-[#1a73e8] hover:bg-blue-50/50 transition-colors border-b-3 border-transparent">
+            多元表現
+          </button>
+          <button data-tab="statement" onclick="switchTab('statement')" class="nav-link h-full px-4 text-sm font-medium text-gray-600 hover:text-[#1a73e8] hover:bg-blue-50/50 transition-colors border-b-3 border-transparent">
+            學習歷程自述
+          </button>
+        </nav>
+
+        <!-- 手機版選單按鈕 -->
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="開啟選單" class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100 focus:outline-none">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- 手機版下拉導覽選單 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-lg">
+      <div class="px-4 py-2 space-y-1">
+        <button data-tab="home" onclick="switchTab('home', true)" class="mobile-nav-link w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-[#1a73e8] bg-blue-50">
+          首頁
+        </button>
+        <button data-tab="courses" onclick="switchTab('courses', true)" class="mobile-nav-link w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">
+          課程學習成果
+        </button>
+        <button data-tab="activities" onclick="switchTab('activities', true)" class="mobile-nav-link w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">
+          多元表現
+        </button>
+        <button data-tab="statement" onclick="switchTab('statement', true)" class="mobile-nav-link w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">
+          學習歷程自述
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要內容區塊 -->
+  <main class="flex-grow">
+
+    <!-- ==================== 分頁 1：首頁 (Index) ==================== -->
+    <section id="tab-home" class="page-section active">
+      <!-- 頂部 Hero 橫幅區塊 -->
+      <div class="hero-pattern text-white relative overflow-hidden">
+        <!-- 裝飾性光暈與幾何元素 -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px); background-size: 36px 36px;"></div>
+        <div class="max-w-5xl mx-auto px-6 py-20 sm:py-28 text-center relative z-10">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm text-blue-100 text-xs sm:text-sm font-medium tracking-wide mb-6 border border-white/20">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            數位學習與創新實踐檔案
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-bold tracking-tight mb-5 drop-shadow-sm">
+            張宸瑜學習歷程
+          </h1>
+          <p class="text-base sm:text-xl text-blue-100 font-light max-w-2xl mx-auto leading-relaxed">
+            科技與教育的跨界實踐者・數位創新教學探索者
+          </p>
+          <div class="mt-8 flex flex-wrap justify-center gap-3">
+            <button onclick="switchTab('courses')" class="px-6 py-2.5 rounded-lg bg-white text-[#0f4c81] font-semibold text-sm shadow-md hover:bg-blue-50 transition-all flex items-center gap-2">
+              <i data-lucide="folder-open" class="w-4 h-4"></i>
+              瀏覽課程成果
+            </button>
+            <button onclick="switchTab('statement')" class="px-6 py-2.5 rounded-lg bg-white/15 hover:bg-white/25 text-white border border-white/30 font-medium text-sm backdrop-blur-sm transition-all flex items-center gap-2">
+              <i data-lucide="file-text" class="w-4 h-4"></i>
+              閱讀學習自述
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 張宸瑜學習歷程簡介區塊 -->
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 -mt-8 relative z-20">
+        <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-7 sm:p-11">
+          <div class="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
+            <div class="w-1.5 h-7 rounded-full bg-[#1a73e8]"></div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">張宸瑜學習歷程簡介</h2>
+          </div>
+
+          <blockquote class="border-l-4 border-[#1a73e8] bg-blue-50/60 px-5 py-4 rounded-r-xl mb-7">
+            <p class="text-lg sm:text-xl font-semibold text-[#0f4c81] tracking-wide">
+              「以熱情驅動教學，以科技拓展視野，以創新定義未來。」
+            </p>
+          </blockquote>
+
+          <div class="space-y-5 text-gray-700 leading-8 text-[15px] sm:text-base text-justify">
+            <p>
+              我是張宸瑜，專注於技職教育的深耕與數位轉型，致力於將 <strong class="text-gray-900 font-semibold">AI 人工智慧、物聯網（IoT）、虛擬實境（VR）、智慧商業及數位創作</strong> 轉化為生動且具實務價值的課堂體驗。
+            </p>
+            <p>
+              在教學現場，我始終認為科技的價值不在於技術本身，而是能否點燃學生的好奇心、培養解決問題的韌性，並成為他們面對未來挑戰的鑰匙。
+            </p>
+            <p>
+              透過實作導向的課程規劃、跨領域協作、教師專業社群交流及多元的創新活動，我持續推動教育與科技的深度融合，引導學生在「動手做中理解、在創造中成長」，建立無可取代的專業競爭力。
+            </p>
+            <p class="text-[#0f4c81] font-medium pt-2">
+              教學初衷始終如一，科技探索永不止步，期許讓每一次的課堂相遇，都成為學生迎向世界的底氣。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 核心領域卡片 (5 個特色卡片) -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <div class="text-center mb-10">
+          <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">五大核心探索領域</h2>
+          <p class="text-gray-500 mt-2 text-sm sm:text-base">結合前瞻科技與實務教學，打造跨領域數位學習生態</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+          <!-- 卡片 1：AI 人工智慧 -->
+          <div class="bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col items-center text-center">
+            <div class="w-12 h-12 rounded-xl bg-blue-50 text-[#1a73e8] flex items-center justify-center mb-4">
+              <i data-lucide="brain-circuit" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-bold text-gray-900 mb-2">AI 人工智慧</h3>
+            <p class="text-xs sm:text-sm text-gray-500 leading-relaxed">
+              生成式 AI 教學應用、提示詞工程與智慧輔助學習工具開發。
+            </p>
+          </div>
+
+          <!-- 卡片 2：物聯網 (IoT) -->
+          <div class="bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col items-center text-center">
+            <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center mb-4">
+              <i data-lucide="cpu" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-bold text-gray-900 mb-2">物聯網（IoT）</h3>
+            <p class="text-xs sm:text-sm text-gray-500 leading-relaxed">
+              微控制器與感測器整合應用，建置即時數據監測與自動化系統。
+            </p>
+          </div>
+
+          <!-- 卡片 3：虛擬實境 (VR) -->
+          <div class="bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col items-center text-center">
+            <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4">
+              <i data-lucide="glasses" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-bold text-gray-900 mb-2">虛擬實境（VR）</h3>
+            <p class="text-xs sm:text-sm text-gray-500 leading-relaxed">
+              沉浸式互動教材設計與 3D 情境模擬，提升學習專注度與體驗。
+            </p>
+          </div>
+
+          <!-- 卡片 4：智慧商業 -->
+          <div class="bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col items-center text-center">
+            <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center mb-4">
+              <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-bold text-gray-900 mb-2">智慧商業</h3>
+            <p class="text-xs sm:text-sm text-gray-500 leading-relaxed">
+              數據分析視覺化、數位行銷策略與商業模式創新實務探討。
+            </p>
+          </div>
+
+          <!-- 卡片 5：數位創作 -->
+          <div class="bg-white rounded-xl p-6 border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col items-center text-center sm:col-span-2 lg:col-span-1">
+            <div class="w-12 h-12 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center mb-4">
+              <i data-lucide="palette" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-bold text-gray-900 mb-2">數位創作</h3>
+            <p class="text-xs sm:text-sm text-gray-500 leading-relaxed">
+              多媒體影音製作、UI/UX 互動介面與跨平台網頁內容創作。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 2：課程學習成果 ==================== -->
+    <section id="tab-courses" class="page-section">
+      <!-- 分頁頁首橫幅 -->
+      <div class="bg-white border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div class="flex items-center gap-2 text-sm text-[#1a73e8] font-medium mb-2">
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+            <span>Course Learning Outcomes</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-bold text-gray-900">課程學習成果</h1>
+          <p class="text-gray-600 mt-3 max-w-2xl leading-relaxed">
+            彙整各學期重點實作專題、跨領域課程產出與技術研究紀錄。點擊卡片內之預留按鈕可於日後替換為正式 PDF、簡報或專案連結。
+          </p>
+        </div>
+      </div>
+
+      <!-- 成果卡片網格 -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- 成果卡片 1 -->
+          <article class="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col">
+            <div class="h-44 bg-gradient-to-br from-[#0f4c81] to-[#1a73e8] p-6 flex flex-col justify-between text-white">
+              <div class="flex justify-between items-start">
+                <span class="px-2.5 py-1 rounded-md bg-white/20 text-xs font-medium backdrop-blur-sm">AI 人工智慧</span>
+                <span class="text-xs text-blue-100">範例成果 01</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="bot" class="w-8 h-8 text-blue-100"></i>
+                <h3 class="text-xl font-bold">AI 智慧應用專題</h3>
+              </div>
+            </div>
+            <div class="p-6 flex-grow flex flex-col justify-between">
+              <div>
+                <p class="text-sm text-gray-600 leading-relaxed mb-4">
+                  結合大型語言模型與圖像辨識技術，設計輔助課堂學習的智慧問答與資料整理系統，探討 AI 工具於技職教育現場之實務價值與倫理規範。
+                </p>
+                <div class="flex flex-wrap gap-2 mb-5">
+                  <span class="px-2.5 py-1 rounded-full bg-gray-100 text-gray-600 text-xs">專題報告</span>
+                  <span class="px-2.5 py-1 rounded-full bg-gray-100 text-gray-600 text-xs">Prompt 設計</span>
+                  <span class="px-2.5 py-1 rounded-full bg-gray-100 text-gray-600 text-xs">原型驗證</span>
+                </div>
+              </div>
+              <div class="border-t border-gray-100 pt-4">
+                <button onclick="showPlaceholderToast('AI 智慧應用專題')" class="w-full py-2.5 px-4 rounded-lg border border-dashed border-[#1a73e8]/60 bg-blue-50/50 text-[#1a73e8] hover:bg-blue-50 text-sm font-medium flex items-center justify-center gap-2 transition-colors">
+                  <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                  預計放入成果檔案 / 連結
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 成果卡片 2 -->
+          <article class="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col">
+            <div class="h-44 bg-gradient-to-br from-sky-700 to-cyan-600 p-6 flex flex-col justify-between text-white">
+              <div class="flex justify-between items-start">
+                <span class="px-2.5 py-1 rounded-md bg-white/20 text-xs font-medium backdrop-blur-sm">物聯網 IoT</span>
+                <span class="text-xs text-sky-100">範例成果 02</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="router" class="w-8 h-8 text-sky-100"></i>
+                <h3 class="text-xl font-bold">IoT 感測器實作</h3>
+              </div>
+            </div>
+            <div class="p-6 flex-grow flex flex-col justify-between">
+              <div>
+                <p class="text-sm text-gray-600 leading-relaxed mb-4">
+                  運用 ESP32 開發板與溫濕度、空氣品質感測模組，建置校園環境監測節點並串接雲端儀表板，實現數據即時視覺化與異常警示通知。
+                </p>
+                <div class="flex flex-wrap gap-2 mb-5">
+                  <span class="px-2.5 py-1 rounded-full bg-gray-100 text-gray-600 text-xs">硬體實作</span>
+                  <span class="px-2.5 py-1 rounded-full bg-gray-100 text-gray-600 text-xs">雲端串接</span>
+                  <span class="px-2.5 py-1 rounded-full bg-gray-100 text-gray-600 text-xs">系統架構圖</span>
+                </div>
+              </div>
+              <div class="border-t border-gray-100 pt-4">
+                <button onclick="showPlaceholderToast('IoT 感測器實作')" class="w-full py-2.5 px-4 rounded-lg border border-dashed border-[#1a73e8]/60 bg-blue-50/50 text-[#1a73e8] hover:bg-blue-50 text-sm font-medium flex items-center justify-center gap-2 transition-colors">
+                  <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                  預計放入成果檔案 / 連結
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 成果卡片 3 -->
+          <article class="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col">
+            <div class="h-44 bg-gradient-to-br from-indigo-800 to-blue-600 p-6 flex flex-col justify-between text-white">
+              <div class="flex justify-between items-start">
+                <span class="px-2.5 py-1 rounded-md bg-white/20 text-xs font-medium backdrop-blur-sm">虛擬實境 VR</span>
+                <span class="text-xs text-indigo-100">範例成果 03</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="box" class="w-8 h-8 text-indigo-100"></i>
+                <h3 class="text-xl font-bold">VR 沉浸式教學場景</h3>
+              </div>
+            </div>
+            <div class="p-6 flex-grow flex flex-col justify-between">
+              <div>
+                <p class="text-sm text-gray-600 leading-relaxed mb-4">
+                  建置互動式 3D 虛擬實境教學空間，讓學習者能透過頭戴式裝置或網頁端進行安全演練、機具操作導覽與情境式任務解謎。
+                </p>
+                <div class="flex flex-wrap gap-2 mb-5">
+                  <span class="px-2.5 py-1 rounded-full bg-gray-100 text-gray-600 text-xs">3D 建模</span>
+                  <span class="px-2.5 py-1 rounded-full bg-gray-100 text-gray-600 text-xs">互動腳本</span>
+                  <span class="px-2.5 py-1 rounded-full bg-gray-100 text-gray-600 text-xs">展示影片</span>
+                </div>
+              </div>
+              <div class="border-t border-gray-100 pt-4">
+                <button onclick="showPlaceholderToast('VR 沉浸式教學場景')" class="w-full py-2.5 px-4 rounded-lg border border-dashed border-[#1a73e8]/60 bg-blue-50/50 text-[#1a73e8] hover:bg-blue-50 text-sm font-medium flex items-center justify-center gap-2 transition-colors">
+                  <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                  預計放入成果檔案 / 連結
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 成果卡片 4 (智慧商業佔位) -->
+          <article class="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col">
+            <div class="h-44 bg-gradient-to-br from-teal-700 to-emerald-600 p-6 flex flex-col justify-between text-white">
+              <div class="flex justify-between items-start">
+                <span class="px-2.5 py-1 rounded-md bg-white/20 text-xs font-medium backdrop-blur-sm">智慧商業</span>
+                <span class="text-xs text-teal-100">範例成果 04</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="trending-up" class="w-8 h-8 text-teal-100"></i>
+                <h3 class="text-xl font-bold">數據分析與商業企劃</h3>
+              </div>
+            </div>
+            <div class="p-6 flex-grow flex flex-col justify-between">
+              <div>
+                <p class="text-sm text-gray-600 leading-relaxed mb-4">
+                  整理市場調查與消費行為數據，利用視覺化圖表分析趨勢並提出具體的數位行銷方案與智慧零售優化建議。
+                </p>
+                <div class="flex flex-wrap gap-2 mb-5">
+                  <span class="px-2.5 py-1 rounded-full bg-gray-100 text-gray-600 text-xs">視覺化報表</span>
+                  <span class="px-2.5 py-1 rounded-full bg-gray-100 text-gray-600 text-xs">企劃簡報</span>
+                </div>
+              </div>
+              <div class="border-t border-gray-100 pt-4">
+                <button onclick="showPlaceholderToast('數據分析與商業企劃')" class="w-full py-2.5 px-4 rounded-lg border border-dashed border-[#1a73e8]/60 bg-blue-50/50 text-[#1a73e8] hover:bg-blue-50 text-sm font-medium flex items-center justify-center gap-2 transition-colors">
+                  <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                  預計放入成果檔案 / 連結
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 新增成果佔位卡 -->
+          <div class="bg-gray-50 rounded-2xl border-2 border-dashed border-gray-300 p-8 flex flex-col items-center justify-center text-center min-h-[300px]">
+            <div class="w-14 h-14 rounded-full bg-white shadow-sm flex items-center justify-center text-gray-400 mb-4">
+              <i data-lucide="plus" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-semibold text-gray-700 mb-1">更多課程成果建置中</h3>
+            <p class="text-xs sm:text-sm text-gray-500 max-w-xs">
+              此區塊預留給後續學期的專題實作、實驗紀錄與數位創作檔案。
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 3：多元表現 ==================== -->
+    <section id="tab-activities" class="page-section">
+      <!-- 分頁頁首橫幅 -->
+      <div class="bg-white border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div class="flex items-center gap-2 text-sm text-[#1a73e8] font-medium mb-2">
+            <i data-lucide="award" class="w-4 h-4"></i>
+            <span>Diverse Performance</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-bold text-gray-900">多元表現</h1>
+          <p class="text-gray-600 mt-3 max-w-2xl leading-relaxed">
+            記錄課堂之外的積極探索，包含競賽獲獎、跨域專案合作、專業社群分享以及社團與志工服務歷程。
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+        <!-- 四大分類卡片 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- 分類 1 -->
+          <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm flex gap-4">
+            <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+              <i data-lucide="trophy" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-gray-900 mb-2">競賽與檢定</h3>
+              <p class="text-sm text-gray-600 leading-relaxed mb-3">
+                參與全國技藝競賽、AI 創新應用黑客松與資訊專業證照檢定，透過實戰檢驗技術實力並培養抗壓性。
+              </p>
+              <span class="inline-block text-xs px-2.5 py-1 rounded bg-amber-50 text-amber-700 font-medium">預計補入獎狀與證照影本</span>
+            </div>
+          </div>
+
+          <!-- 分類 2 -->
+          <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm flex gap-4">
+            <div class="w-12 h-12 rounded-xl bg-blue-50 text-[#1a73e8] flex items-center justify-center shrink-0">
+              <i data-lucide="users" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-gray-900 mb-2">跨域專案協作</h3>
+              <p class="text-sm text-gray-600 leading-relaxed mb-3">
+                與不同專業背景的團隊成員合作執行專題，負責技術整合、流程規劃與成果簡報，累積良好的溝通與專案管理經驗。
+              </p>
+              <span class="inline-block text-xs px-2.5 py-1 rounded bg-blue-50 text-[#0f4c81] font-medium">團隊分工與成果連結預留區</span>
+            </div>
+          </div>
+
+          <!-- 分類 3 -->
+          <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm flex gap-4">
+            <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+              <i data-lucide="presentation" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-gray-900 mb-2">教師增能 / 社群分享</h3>
+              <p class="text-sm text-gray-600 leading-relaxed mb-3">
+                擔任工作坊助教或研習講者，分享數位工具應用與生成式 AI 教學實例，推動同儕共學與教學創新交流。
+              </p>
+              <span class="inline-block text-xs px-2.5 py-1 rounded bg-indigo-50 text-indigo-700 font-medium">研習簡報與活動照片預留區</span>
+            </div>
+          </div>
+
+          <!-- 分類 4 -->
+          <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm flex gap-4">
+            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+              <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-gray-900 mb-2">社團與志工服務</h3>
+              <p class="text-sm text-gray-600 leading-relaxed mb-3">
+                參與資訊研究社與偏鄉數位伴學志工服務，將所學科技知識回饋社群，實踐教育的社會責任與人文關懷。
+              </p>
+              <span class="inline-block text-xs px-2.5 py-1 rounded bg-emerald-50 text-emerald-700 font-medium">服務時數證明與心得預留區</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 歷程時間軸區塊 -->
+        <div class="bg-white rounded-2xl border border-gray-200 p-7 sm:p-10 shadow-sm">
+          <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mb-8 flex items-center gap-2.5">
+            <i data-lucide="calendar-clock" class="w-6 h-6 text-[#1a73e8]"></i>
+            成長歷程時間軸
+          </h2>
+
+          <div class="relative border-l-2 border-blue-200 ml-3 sm:ml-4 space-y-8">
+            <!-- 節點 1 -->
+            <div class="relative pl-7 sm:pl-9">
+              <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-[#1a73e8] ring-4 ring-blue-100"></span>
+              <span class="text-xs font-semibold text-[#1a73e8] uppercase tracking-wider">2026 年度（持續更新）</span>
+              <h3 class="text-base sm:text-lg font-bold text-gray-900 mt-1">生成式 AI 與 VR 跨領域教學模組深化</h3>
+              <p class="text-sm text-gray-600 mt-1 leading-relaxed">
+                持續優化 AI 輔助學習流程，並規劃參與大型教育科技展覽與成果發表。（可自行修改為實際日期與活動名稱）
+              </p>
+            </div>
+
+            <!-- 節點 2 -->
+            <div class="relative pl-7 sm:pl-9">
+              <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-[#0f4c81] ring-4 ring-blue-100"></span>
+              <span class="text-xs font-semibold text-[#0f4c81] uppercase tracking-wider">2025 年度</span>
+              <h3 class="text-base sm:text-lg font-bold text-gray-900 mt-1">IoT 智慧應用專題協作與社群分享</h3>
+              <p class="text-sm text-gray-600 mt-1 leading-relaxed">
+                完成物聯網感測器整合專題原型，並於校園工作坊進行實作經驗分享與技術交流。
+              </p>
+            </div>
+
+            <!-- 節點 3 -->
+            <div class="relative pl-7 sm:pl-9">
+              <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-sky-500 ring-4 ring-sky-100"></span>
+              <span class="text-xs font-semibold text-sky-600 uppercase tracking-wider">2024 年度</span>
+              <h3 class="text-base sm:text-lg font-bold text-gray-900 mt-1">數位創作基礎養成與專業社團參與</h3>
+              <p class="text-sm text-gray-600 mt-1 leading-relaxed">
+                建立程式設計、網頁開發與多媒體製作基礎，並積極參與校內資訊社團活動與志工服務。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 4：學習歷程自述 ==================== -->
+    <section id="tab-statement" class="page-section">
+      <!-- 分頁頁首橫幅 -->
+      <div class="bg-white border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div class="flex items-center gap-2 text-sm text-[#1a73e8] font-medium mb-2">
+            <i data-lucide="file-signature" class="w-4 h-4"></i>
+            <span>Self-Reflection & Statement</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-bold text-gray-900">學習歷程自述</h1>
+          <p class="text-gray-600 mt-3 max-w-2xl leading-relaxed">
+            回顧個人成長背景與學習軌跡，梳理核心能力的養成脈絡，並展望未來的學習與職涯發展藍圖。
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12 space-y-8">
+        <!-- 區塊 1：個人成長背景 -->
+        <div class="bg-white rounded-2xl border border-gray-200 p-7 sm:p-10 shadow-sm">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-lg bg-blue-50 text-[#1a73e8] flex items-center justify-center">
+              <i data-lucide="user-circle" class="w-5 h-5"></i>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-gray-900">一、個人成長背景</h2>
+          </div>
+          <div class="space-y-4 text-gray-700 leading-8 text-[15px] sm:text-base text-justify">
+            <p>
+              我是張宸瑜，從小對科技運作的原理與數位創作充滿濃厚興趣。在求學與探索的過程中，我逐漸發現自己不僅喜歡動手解決技術問題，更享受將複雜的概念轉化為淺顯易懂的內容，與他人分享並共同成長。
+            </p>
+            <p>
+              這樣的好奇心與分享熱情，引領我走向技職教育與科技整合的道路。我希望成為一座橋樑，讓冷冰冰的技術在教育場域中變得有溫度、有方向，並真正幫助學習者建立自信。
+            </p>
+          </div>
+        </div>
+
+        <!-- 區塊 2：核心能力養成 -->
+        <div class="bg-white rounded-2xl border border-gray-200 p-7 sm:p-10 shadow-sm">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center">
+              <i data-lucide="layers" class="w-5 h-5"></i>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-gray-900">二、核心能力養成</h2>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+            <div class="p-4 rounded-xl bg-gray-50 border border-gray-100">
+              <h3 class="font-bold text-[#0f4c81] mb-1.5 flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                新興科技整合力
+              </h3>
+              <p class="text-sm text-gray-600 leading-relaxed">
+                能將 AI 人工智慧、物聯網與 VR 技術應用於實作專題，具備從構想發想、原型開發到成果展示的完整執行能力。
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-gray-50 border border-gray-100">
+              <h3 class="font-bold text-[#0f4c81] mb-1.5 flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                跨域溝通與協作
+              </h3>
+              <p class="text-sm text-gray-600 leading-relaxed">
+                善於在團隊中傾聽不同觀點，整合設計、技術與商業思維，協調任務進度並有效解決合作過程中的瓶頸。
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-gray-50 border border-gray-100">
+              <h3 class="font-bold text-[#0f4c81] mb-1.5 flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                自主學習與問題解決
+              </h3>
+              <p class="text-sm text-gray-600 leading-relaxed">
+                面對快速演進的數位工具，能主動閱讀文件、進行實測除錯，將未知挑戰轉化為自我精進的養分。
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-gray-50 border border-gray-100">
+              <h3 class="font-bold text-[#0f4c81] mb-1.5 flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                數位內容與教學表達
+              </h3>
+              <p class="text-sm text-gray-600 leading-relaxed">
+                能運用簡報設計、多媒體工具與結構化敘事，清楚傳遞專業知識並激發聽眾的學習動機。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 區塊 3：未來學習與職涯規劃 -->
+        <div class="bg-white rounded-2xl border border-gray-200 p-7 sm:p-10 shadow-sm">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+              <i data-lucide="compass" class="w-5 h-5"></i>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-gray-900">三、未來學習與職涯規劃</h2>
+          </div>
+
+          <div class="space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-start gap-3 pb-5 border-b border-gray-100">
+              <span class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-blue-100 text-[#0f4c81] text-xs font-bold shrink-0 w-fit">短期目標</span>
+              <p class="text-sm sm:text-base text-gray-700 leading-relaxed">
+                持續深耕 AI 應用開發與智慧商務相關領域，累積更多具實務價值的專題作品，並積極考取專業證照與參與競賽，強化個人技術基礎。
+              </p>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-start gap-3 pb-5 border-b border-gray-100">
+              <span class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-bold shrink-0 w-fit">中期目標</span>
+              <p class="text-sm sm:text-base text-gray-700 leading-relaxed">
+                投入跨領域實習與產學合作專案，將課堂理論與產業真實需求對接，拓展國際視野並探索科技教育與數位轉型的多元可能。
+              </p>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-start gap-3">
+              <span class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold shrink-0 w-fit">長期願景</span>
+              <p class="text-sm sm:text-base text-gray-700 leading-relaxed">
+                期許成為兼具技術深度與教育熱忱的跨界實踐者，透過創新教學與數位工具的普及，陪伴更多學生在變動的時代中找到自身定位與未來方向。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 簡易提示訊息框 (替代 alert) -->
+  <div id="toast-message" class="fixed bottom-6 right-6 z-50 hidden max-w-sm bg-gray-900 text-white px-5 py-3.5 rounded-xl shadow-xl flex items-center gap-3 transition-opacity duration-300">
+    <i data-lucide="info" class="w-5 h-5 text-blue-400 shrink-0"></i>
+    <p id="toast-text" class="text-sm leading-snug"></p>
+  </div>
+
+  <!-- 頁尾 (Footer) -->
+  <footer class="bg-white border-t border-gray-200 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
+      <div class="font-medium text-gray-700">
+        © 2026 張宸瑜學習歷程
+      </div>
+      <div class="flex items-center gap-4 text-xs sm:text-sm">
+        <span class="flex items-center gap-1.5">
+          <i data-lucide="mail" class="w-4 h-4 text-[#1a73e8]"></i>
+          聯絡信箱：可於此處填入個人 Email
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 互動腳本 -->
+  <script>
+    // 初始化 Lucide 圖示
+    lucide.createIcons();
+
+    /**
+     * 切換單頁式分頁 (SPA)
+     * @param {string} tabName - 分頁識別名稱 ('home', 'courses', 'activities', 'statement')
+     * @param {boolean} isMobile - 是否來自手機版選單點擊
+     */
+    function switchTab(tabName, isMobile = false) {
+      // 隱藏所有分頁區塊並顯示目標分頁
+      document.querySelectorAll('.page-section').forEach(section => {
+        section.classList.remove('active');
+      });
+      const targetSection = document.getElementById(`tab-${tabName}`);
+      if (targetSection) {
+        targetSection.classList.add('active');
+      }
+
+      // 更新桌面版導覽列啟用樣式
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      // 更新手機版導覽列啟用樣式
+      document.querySelectorAll('.mobile-nav-link').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add('text-[#1a73e8]', 'bg-blue-50');
+          btn.classList.remove('text-gray-700');
+        } else {
+          btn.classList.remove('text-[#1a73e8]', 'bg-blue-50');
+          btn.classList.add('text-gray-700');
+        }
+      });
+
+      // 若是手機版點擊則收合選單
+      if (isMobile) {
+        document.getElementById('mobile-menu').classList.add('hidden');
+      }
+
+      // 平滑捲動至頂部
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * 切換手機版導覽選單顯示/隱藏
+     */
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    /**
+     * 顯示成果佔位提示訊息框（取代 alert）
+     * @param {string} title - 專題名稱
+     */
+    let toastTimer = null;
+    function showPlaceholderToast(title) {
+      const toast = document.getElementById('toast-message');
+      const toastText = document.getElementById('toast-text');
+      toastText.textContent = `「${title}」為預留佔位，日後可直接於 HTML 中替換為 PDF 或外部連結。`;
+      toast.classList.remove('hidden');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3500);
+    }
+  </script>
+</body>
+</html>
